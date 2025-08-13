@@ -11,8 +11,8 @@ import {
 import { api } from '../services/api';
 import { useMutation } from '@tanstack/react-query';
 import { login } from '../services/sigin';
-// import { toast } from 'react-toastify';
 import { IPropsErrosRequest } from '../interface/errors-request';
+import { toast } from 'react-toastify';
 
 type User = {
   id: string;
@@ -26,6 +26,7 @@ type AuthContextType = {
   signIn: (email: string, password: string) => Promise<void>;
   signOut: () => void;
   isLoadingUserStorageData: boolean;
+  isLoadingLogin: boolean;
 };
 
 const AuthContext = createContext({} as AuthContextType);
@@ -37,23 +38,18 @@ interface AuthProviderProps {
 export function AuthProvider({ children }: AuthProviderProps) {
   const [user, setUser] = useState<User>({} as User);
   const [isLoadingUserStorageData, setIsLoadingUserStorageData] = useState(true);
-  const { mutate: mutateUserLogin } = useMutation({
+  const { mutate: mutateUserLogin, isPending: isLoadingLogin } = useMutation({
     mutationFn: login,
     onSuccess: (data) => {
-      // toast.success('Login successful!');
       storageUserAndTokenSave(data.user, data.token);
       setUser(data.user);
+      window.location.replace('/dashboard');
     },
     onError: (error: IPropsErrosRequest) => {
       if (error?.response?.data?.message) {
-        // toast.error(error?.response?.data?.message);
+        toast.error(error?.response?.data?.message);
         return;
       }
-      if (error.message) {
-        // toast.error(`auth: ${error.message}`);
-        return;
-      }
-      // toast.error('Bad Request');
     },
   });
 
@@ -61,7 +57,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     setUser({} as User);
     removeUser();
     storageAuthTokenRemove();
-    window.location.replace('/login');
+    window.location.replace('/');
   }
 
   async function storageUserAndTokenSave(userData: User, token: string) {
@@ -85,19 +81,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
   }
 
   async function signIn(email: string, password: string) {
-    const userData: User = {
-      id: 'uahdiuhasdiansna',
-      name: 'John Doe',
-      email,
-      createdAt: new Date(),
-    };
-
-    saveUser(userData);
-    storageAuthTokenSave({ token: 'sdwewfef' });
-    setUser(userData);
-
-    window.location.replace('/dashboard');
-    // mutateUserLogin({ email, password });
+    mutateUserLogin({ email, password });
   }
 
   const loadUserData = useCallback(async () => {
@@ -121,7 +105,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
   }, [loadUserData]);
 
   return (
-    <AuthContext.Provider value={{ user, signOut, signIn, isLoadingUserStorageData }}>
+    <AuthContext.Provider
+      value={{ user, signOut, signIn, isLoadingUserStorageData, isLoadingLogin }}
+    >
       {children}
     </AuthContext.Provider>
   );
