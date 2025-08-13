@@ -1,4 +1,5 @@
 'use client';
+import 'react-toastify/dist/ReactToastify.css';
 import { ReactNode } from 'react';
 import { AppProviders } from '../providers/AppProviders';
 
