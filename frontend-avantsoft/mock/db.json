@@ -1,0 +1,156 @@
+{
+  "data": {
+    "clientes": [
+      {
+        "info": {
+          "nomeCompleto": "Ana Beatriz",
+          "detalhes": {
+            "email": "ana.b@example.com",
+            "nascimento": "1992-05-01"
+          }
+        },
+        "estatisticas": {
+          "vendas": [
+            { "data": "2024-01-01", "valor": 150 },
+            { "data": "2024-01-02", "valor": 50 }
+          ]
+        }
+      },
+      {
+        "info": {
+          "nomeCompleto": "Carlos Eduardo",
+          "detalhes": {
+            "email": "cadu@example.com",
+            "nascimento": "1987-08-15"
+          }
+        },
+        "duplicado": {
+          "nomeCompleto": "Carlos Eduardo"
+        },
+        "estatisticas": {
+          "vendas": []
+        }
+      },
+      {
+        "info": {
+          "nomeCompleto": "Abcde Silva",
+          "detalhes": {
+            "email": "fernanda.l@example.com",
+            "nascimento": "1995-03-22"
+          }
+        },
+        "estatisticas": {
+          "vendas": [
+            { "data": "2024-03-10", "valor": 200 },
+            { "data": "2024-04-12", "valor": 300 }
+          ]
+        }
+      },
+      {
+        "info": {
+          "nomeCompleto": "João Pedro",
+          "detalhes": {
+            "email": "joao.p@example.com",
+            "nascimento": "1990-12-05"
+          }
+        },
+        "estatisticas": {
+          "vendas": []
+        }
+      },
+      {
+        "info": {
+          "nomeCompleto": "Mariana Souza",
+          "detalhes": {
+            "email": "mariana.s@example.com",
+            "nascimento": "1988-07-11"
+          }
+        },
+        "estatisticas": {
+          "vendas": [
+            { "data": "2024-02-20", "valor": 100 },
+            { "data": "2024-03-25", "valor": 120 },
+            { "data": "2024-03-28", "valor": 180 }
+          ]
+        }
+      },
+      {
+        "info": {
+          "nomeCompleto": "Rafael Silva",
+          "detalhes": {
+            "email": "rafael.s@example.com",
+            "nascimento": "1993-10-30"
+          }
+        },
+        "estatisticas": {
+          "vendas": [{ "data": "2024-05-05", "valor": 250 }]
+        }
+      },
+      {
+        "info": {
+          "nomeCompleto": "Beatriz Oliveira",
+          "detalhes": {
+            "email": "beatriz.o@example.com",
+            "nascimento": "1996-01-18"
+          }
+        },
+        "estatisticas": {
+          "vendas": [
+            { "data": "2024-06-01", "valor": 90 },
+            { "data": "2024-06-03", "valor": 110 }
+          ]
+        }
+      },
+      {
+        "info": {
+          "nomeCompleto": "Lucas Almeida",
+          "detalhes": {
+            "email": "lucas.a@example.com",
+            "nascimento": "1991-04-14"
+          }
+        },
+        "estatisticas": {
+          "vendas": []
+        }
+      },
+      {
+        "info": {
+          "nomeCompleto": "Juliana Costa",
+          "detalhes": {
+            "email": "juliana.c@example.com",
+            "nascimento": "1985-09-09"
+          }
+        },
+        "estatisticas": {
+          "vendas": [
+            { "data": "2024-01-15", "valor": 75 },
+            { "data": "2024-01-17", "valor": 125 }
+          ]
+        }
+      },
+      {
+        "info": {
+          "nomeCompleto": "Abner Silva",
+          "detalhes": {
+            "email": "abner.r@example.com",
+            "nascimento": "1994-06-25"
+          }
+        },
+        "estatisticas": {
+          "vendas": [
+            { "data": "2024-07-01", "valor": 400 },
+            { "data": "2024-07-02", "valor": 200 },
+            { "data": "2024-07-03", "valor": 100 }
+          ]
+        }
+      }
+    ]
+  },
+  "meta": {
+    "registroTotal": 10,
+    "pagina": 1
+  },
+  "redundante": {
+    "status": "ok"
+  }
+}

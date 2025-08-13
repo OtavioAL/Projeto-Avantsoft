@@ -1,0 +1,68 @@
+{
+  "root": true,
+  "env": {
+    "browser": true,
+    "es2021": true,
+    "node": true
+  },
+  "extends": [
+    "airbnb",
+    "airbnb-typescript",
+    "airbnb/hooks",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:react/recommended",
+    "plugin:jsx-a11y/recommended",
+    "plugin:prettier/recommended",
+    "next/core-web-vitals"
+  ],
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "project": "./tsconfig.json"
+  },
+  "plugins": ["react", "@typescript-eslint", "prettier"],
+  "overrides": [
+    {
+      "files": ["*.ts", "*.tsx"],
+      "rules": {
+        "@typescript-eslint/no-explicit-any": "off",
+        "@typescript-eslint/explicit-module-boundary-types": "off",
+        "@typescript-eslint/ban-types": "off"
+      }
+    }
+  ],
+  "rules": {
+    // --- Preferências para o desafio ---
+    "prettier/prettier": [
+      "error",
+      {
+        "endOfLine": "auto",
+        "semi": true,
+        "singleQuote": true,
+        "tabWidth": 2,
+        "trailingComma": "all"
+      }
+    ],
+    // Permitir JSX em arquivos TSX/JSX
+    "react/jsx-filename-extension": ["warn", { "extensions": [".tsx", ".jsx"] }],
+    // Permitir props spreading
+    "react/jsx-props-no-spreading": "off",
+    // Não exigir defaultProps quando usamos TS
+    "react/require-default-props": "off",
+    // Permitir export default (Next usa muito)
+    "import/prefer-default-export": "off",
+    // Não exigir extensão nos imports
+    "import/extensions": "off",
+    // Permitir uso de funções inline
+    "react/jsx-no-bind": "off",
+    // Permitir variáveis não usadas (útil no dev)
+    "@typescript-eslint/no-unused-vars": "off",
+    // Permitir console.log no dev
+    "no-console": "off",
+    // Permitir uso de any
+    "@typescript-eslint/no-explicit-any": "off",
+    // Permitir retorno implícito
+    "@typescript-eslint/explicit-function-return-type": "off"
+  }
+}
