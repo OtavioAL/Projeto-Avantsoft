@@ -16,5 +16,13 @@ export type LoginUserResponse = {
 };
 
 export async function login({ email, password }: UserProps): Promise<LoginUserResponse> {
-  return await api.post('/api/auth/login', { email, password });
+  return {
+    token: 'token-teste',
+    user: {
+      name: 'John Doe',
+      email,
+      id: '1234',
+      createdAt: new Date(),
+    },
+  };
 }
