@@ -57,6 +57,12 @@ export function useClients() {
   };
 
   const handleDeleteClient = (id: string) => {
+    if (!id || !clientsList) return;
+    const hasClient = clientsList?.some((client) => client.id === id);
+    if (!hasClient) {
+      toast.error('Cliente não encontrado.');
+      return;
+    }
     mutateDeleteClient({ id });
   };
 

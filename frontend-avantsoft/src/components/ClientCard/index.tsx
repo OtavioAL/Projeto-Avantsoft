@@ -40,7 +40,7 @@ export function ClientCard({ client, badge }: PropsClientCard) {
             borderRadius: '50%',
             width: '70px',
             height: '70px',
-            backgroundColor: getRandomColor(),
+            backgroundColor: colorCard,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',

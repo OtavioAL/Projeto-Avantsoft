@@ -15,7 +15,6 @@ export function normalizeClient(
 }
 
 export function normalizeClientList(apiResponse: ClientsResponse['data']): ClientNormalize[] {
-  console.log('normalizeClientList', apiResponse);
   const clients = apiResponse?.clientes || [];
 
   const map = new Map();
