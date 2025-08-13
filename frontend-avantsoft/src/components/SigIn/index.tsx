@@ -16,7 +16,7 @@ import { SignInFormInputs } from '../SignInForm';
 import { useAuth } from '@/context/AuthContext';
 
 export default function SignIn() {
-  const { signIn } = useAuth();
+  const { signIn, isLoadingLogin } = useAuth();
 
   const { formState, handleSubmit, register } = useForm<SignInForm>({
     resolver: zodResolver(signInSchema),
@@ -24,7 +24,6 @@ export default function SignIn() {
   });
 
   const onSubmit: SubmitHandler<SignInForm> = (data) => {
-    console.log('Login data:', data);
     signIn(data.email, data.password);
   };
 
@@ -44,6 +43,7 @@ export default function SignIn() {
             onSubmit={handleSubmit(onSubmit)}
             errors={formState.errors}
             register={register}
+            isLoading={isLoadingLogin}
           />
 
           <Divider>Ou</Divider>
